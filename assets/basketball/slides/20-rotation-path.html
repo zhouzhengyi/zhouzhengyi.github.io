@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}
+.gs-btn{height:56px;padding:0 30px;border:none;border-radius:28px;background:#704188;color:#fff;font:700 24px 'Noto Sans SC','Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap;flex:none;}
+.gs-btn:hover{filter:brightness(1.1);}
+.gs-btn.ghost{background:#fff;color:#704188;box-shadow:inset 0 0 0 2px #704188;}
+.gs-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#E4DEEA;outline:none;margin:0;}
+.gs-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#704188;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;}
+.gs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#704188;border:5px solid #fff;cursor:pointer;}
+.gs-row{display:flex;align-items:center;gap:22px;}
+.gs-lab{font-size:24px;color:#6C6874;white-space:nowrap;}
+</style>
+</head><body>
+<div class="slide-container" data-screen-label="20 20-rotation-path" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第三部分 · h 原则</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">两端的矩阵，可以用旋转连接</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">20</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1239px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:270px;width:700px;font-size:30px;font-weight:400;color:#6C6874;line-height:1.3;text-align:left;z-index:10;">起点</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image38.png" alt="" style="position:absolute;left:120px;top:320px;width:348px;height:75px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:450px;width:700px;font-size:30px;font-weight:400;color:#6C6874;line-height:1.3;text-align:left;z-index:10;">终点</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image40.png" alt="" style="position:absolute;left:120px;top:500px;width:600px;height:82px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:640px;width:700px;font-size:34px;font-weight:700;color:#704188;line-height:1.3;text-align:left;z-index:10;">绕径向轴 p 旋转 180°</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:706px;width:700px;font-size:30px;font-weight:400;color:#6C6874;line-height:1.4;text-align:left;z-index:10;">法向保持，两个切向反号</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:900px;top:250px;width:900px;height:672px;background:#FFFFFF;border-radius:20px;z-index:1;box-shadow:0 4px 24px rgba(36,33,45,0.10);"></div>
+<div data-object="true" data-object-type="chart" style="position:absolute;left:920px;top:256px;width:860px;height:660px;z-index:10;"><canvas id="frC"></canvas><div class="gs-row" style="height:76px;padding:0 20px;"><button class="gs-btn" id="frB">▶ 旋转</button><input class="gs-range" id="frS" type="range" min="0" max="180" value="0" style="flex:1;" step="any"></div></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:946px;width:1680px;font-size:38px;font-weight:700;color:#24212D;line-height:1.3;text-align:left;z-index:10;">于是，让旋转角度从 0 连续增加到 180°。</div>
+</div>
+<script>
+function gsSetup(id,w,h){var c=document.getElementById(id),x=c.getContext('2d'),d=2;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.scale(d,d);return x;}
+function gsArrow(ctx,x0,y0,x1,y1,c,w,hs){hs=hs||12;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';var a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-hs*0.7*Math.cos(a),y1-hs*0.7*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-hs*Math.cos(a-0.42),y1-hs*Math.sin(a-0.42));ctx.lineTo(x1-hs*Math.cos(a+0.42),y1-hs*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+var GSF='"Noto Sans SC","Microsoft YaHei",sans-serif';
+
+(function(){var W=860,H=584,ctx=gsSetup('frC',W,H),sl=document.getElementById('frS'),btn=document.getElementById('frB');
+var PU='#704188',GD='#A67917',IN='#24212D',GR='#6C6874',LG='#CFC8D6',TAU=Math.PI*2;
+var A=0.62,B=0.38,EX=[Math.cos(A),-Math.sin(A),0],EY=[Math.sin(A)*Math.sin(B),Math.cos(A)*Math.sin(B),Math.cos(B)],EZ=[-Math.sin(A)*Math.cos(B),-Math.cos(A)*Math.cos(B),Math.sin(B)];
+function dt(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}function ad(a,b,k){return [a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]];}function sc(a,k){return [a[0]*k,a[1]*k,a[2]*k];}
+function nm(a){return sc(a,1/Math.sqrt(dt(a,a)));}function cr(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+var Pv=nm(ad(ad(sc(EZ,0.5),[0,0,1],0.75),EX,0.35)),V1=nm(ad(EX,Pv,-dt(EX,Pv))),V2=cr(Pv,V1),NP=sc(Pv,-1),M1=sc(V1,-1),M2=sc(V2,-1);
+function pj(o,s,v){return [o[0]+s*dt(v,EX),o[1]-s*dt(v,EY)];}
+function vec(o,s,base,v,len,col,w){var a=pj(o,s,base),b=pj(o,s,ad(base,v,len));gsArrow(ctx,a[0],a[1],b[0],b[1],col,w,13);return b;}
+function lab(t,p,col,dx,dy){ctx.fillStyle=col;ctx.fillText(t,p[0]+dx,p[1]+dy);}
+function dot(p,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(p[0],p[1],r,0,TAU);ctx.fill();}
+function sphere(o,R){ctx.fillStyle='#F6F3F8';ctx.beginPath();ctx.arc(o[0],o[1],R,0,TAU);ctx.fill();ctx.strokeStyle=LG;ctx.lineWidth=2.5;ctx.stroke();
+for(var i=0;i<72;i++){var s0=TAU*i/72,s1=TAU*(i+1)/72,m=[Math.cos((s0+s1)/2),Math.sin((s0+s1)/2),0],a=pj(o,R,[Math.cos(s0),Math.sin(s0),0]),b=pj(o,R,[Math.cos(s1),Math.sin(s1),0]);
+if(dt(m,EZ)<0&&i%2)continue;ctx.strokeStyle=dt(m,EZ)<0?'#DDD6E4':'#B9B2C2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}}
+function frame(o,S,base,a,b,n,len,w,la,lb){var t1=vec(o,S,base,a,len,PU,w),t2=vec(o,S,base,b,len,GD,w),t3=vec(o,S,base,n,len,IN,w);dot(pj(o,S,base),5,IN);
+if(la){ctx.font='italic 22px "Times New Roman",serif';lab(la,t1,PU,la.length>2?-34:6,la.length>2?-8:6);lab(lb,t2,GD,lb.length>2?-44:-26,lb.length>2?6:22);}return [t1,t2,t3];}
+function draw(){var d=+sl.value,th=d*Math.PI/180,c=Math.cos(th),s=Math.sin(th),R1=ad(sc(V1,c),V2,s),R2=ad(sc(V1,-s),V2,c),end=d>=179.5,beg=d<0.5;ctx.clearRect(0,0,W,H);
+var o0=[190,140],o1=[650,140],R=104,q;
+sphere(o0,R);sphere(o1,R);
+frame(o0,R,Pv,V1,V2,Pv,0.62,3.5,'v₁','v₂');q=pj(o0,R,Pv);ctx.font='italic 26px "Times New Roman",serif';lab('p',q,IN,-30,26);
+frame(o1,R,NP,M1,M2,Pv,0.62,3.5,'−v₁','−v₂');q=pj(o1,R,NP);ctx.font='italic 26px "Times New Roman",serif';lab('−p',q,IN,10,26);
+gsArrow(ctx,330,140,510,140,IN,2.5,12);ctx.textAlign='center';ctx.font='26px '+GSF;ctx.fillStyle=IN;ctx.fillText('p ↦ −p',420,122);
+ctx.font='italic 26px "Times New Roman",serif';ctx.fillText('I₀(p) = Id',o0[0],o0[1]+R+60);ctx.fillText('I₁(p) = 2ppᵀ − Id',o1[0],o1[1]+R+60);ctx.textAlign='left';
+ctx.fillStyle='#ECE8F0';ctx.fillRect(20,326,820,2);
+var o2=[250,466],S=110,k=1.15,cs=[ad(sc(V1,k),V2,k),ad(sc(V1,k),V2,-k),ad(sc(V1,-k),V2,-k),ad(sc(V1,-k),V2,k)];
+ctx.fillStyle='rgba(112,65,136,0.06)';ctx.strokeStyle='rgba(112,65,136,0.22)';ctx.lineWidth=1.5;ctx.beginPath();cs.forEach(function(v,i){var p=pj(o2,S,v);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();ctx.fill();ctx.stroke();
+ctx.globalAlpha=0.28;vec(o2,S,[0,0,0],V1,1,PU,3);vec(o2,S,[0,0,0],V2,1,GD,3);ctx.globalAlpha=1;
+ctx.setLineDash([7,7]);vec(o2,S,[0,0,0],M1,1,PU,2.5);vec(o2,S,[0,0,0],M2,1,GD,2.5);ctx.setLineDash([]);
+ctx.strokeStyle=IN;ctx.lineWidth=2;ctx.beginPath();for(var i=0;i<=40;i++){var a=th*i/40,p=pj(o2,S,ad(sc(V1,0.42*Math.cos(a)),V2,0.42*Math.sin(a)));i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();
+var t=frame(o2,S,[0,0,0],R1,R2,Pv,1,4.5);ctx.font='italic 700 26px "Times New Roman",serif';lab('p',t[2],IN,10,4);
+lab(beg?'v₁':(end?'−v₁':'v₁(θ)'),t[0],PU,10,8);lab(beg?'v₂':(end?'−v₂':'v₂(θ)'),t[1],GD,-18,30);
+ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.fillText('浅色：I₀ 的标架　虚线：I₁ 的标架',30,566);
+ctx.font='700 42px '+GSF;ctx.fillStyle=PU;ctx.fillText('θ = '+Math.round(d)+'°',540,392);
+ctx.font='italic 30px "Times New Roman",serif';ctx.fillStyle=IN;ctx.fillText(beg?'= I₀(p)':(end?'= I₁(p)':'R(p, θ) ∘ I₀(p)'),540,446);
+ctx.font='24px '+GSF;ctx.fillStyle=GR;ctx.fillText('绕 p 旋转，法向不动',540,492);ctx.fillText('det = 1，始终可逆',540,528);}
+var run=false,last=0;function step(ts){if(!run)return;if(last){var v=+sl.value+(ts-last)*0.06;if(v>=180){v=180;run=false;btn.textContent='↺ 重来';}sl.value=v;draw();}last=ts;if(run)requestAnimationFrame(step);}
+btn.onclick=function(){if(run){run=false;btn.textContent='▶ 旋转';return;}if(+sl.value>=180)sl.value=0;run=true;last=0;btn.textContent='❚❚ 暂停';requestAnimationFrame(step);};
+sl.oninput=function(){run=false;btn.textContent='▶ 旋转';draw();};draw();})();
+</script>
+<template data-slide-notes>
+建议用时：2分钟。时间窗口：34:00—36:00。<br>
+<br>
+在终点，切平面上的向量变号，径向法向 p 保持不动，这正是绕 p 旋转π。对应矩阵2ppᵀ−Id的特征值是1,−1,−1，行列式为正。注意完整延拓并不是−Id；后者的行列式为负。<br>
+<br>
+图示说明<br>
+两端的像都是单位球面。固定参数点 p 后，i₀(p)=p、i₁(p)=−p。相容法向 ν₀(p)=ν₁(p)=p，所以终点的法向朝球内。下排在同一向量空间中比较标架，I₁(p) 保持 p 并把两个切向同时反号，等于绕 p 旋转 π，即 2ppᵀ−Id。<br>
+<br>
+放映提示：本页分 3 次点击逐步显示。<br>
+<br>
+公式源文件（LaTeX）<br>
+eq_matrix0:  I_0(p)=\mathrm{Id}<br>
+eq_matrix1:  I_1(p)=2pp^{\mathsf T}-\mathrm{Id}
+</template>
+</body></html>

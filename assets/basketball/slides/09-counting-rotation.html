@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}
+.gs-btn{height:56px;padding:0 30px;border:none;border-radius:28px;background:#704188;color:#fff;font:700 24px 'Noto Sans SC','Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap;flex:none;}
+.gs-btn:hover{filter:brightness(1.1);}
+.gs-btn.ghost{background:#fff;color:#704188;box-shadow:inset 0 0 0 2px #704188;}
+.gs-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#E4DEEA;outline:none;margin:0;}
+.gs-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#704188;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;}
+.gs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#704188;border:5px solid #fff;cursor:pointer;}
+.gs-row{display:flex;align-items:center;gap:22px;}
+.gs-lab{font-size:24px;color:#6C6874;white-space:nowrap;}
+</style>
+</head><body>
+<div class="slide-container" data-screen-label="09 09-counting-rotation" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第一部分 · 平面上的圆周</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">如何计算旋转数？</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">09</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:557px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:256px;width:1680px;font-size:36px;font-weight:400;color:#24212D;line-height:1.4;text-align:left;z-index:10;">在方向圆上选一个“收费站”，有符号地数经过次数。</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:120px;top:326px;width:1680px;height:580px;background:#FFFFFF;border-radius:20px;z-index:1;box-shadow:0 4px 24px rgba(36,33,45,0.10);"></div>
+<div data-object="true" data-object-type="chart" style="position:absolute;left:140px;top:334px;width:1640px;height:566px;z-index:10;"><canvas id="tollC"></canvas><div class="gs-row" style="height:86px;padding:0 24px;"><button class="gs-btn" id="tollB">▶ 演示</button><input class="gs-range" id="tollS" type="range" min="0" max="1000" value="1000" style="flex:1;" step="any"></div></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:926px;width:1680px;font-size:40px;font-weight:700;color:#24212D;line-height:1.3;text-align:center;z-index:10;">旋转数 <span style="margin:0 18px;">=</span> <span style="color:#306DAB;">正向经过次数</span> <span style="margin:0 18px;">−</span> <span style="color:#B54C43;">反向经过次数</span></div>
+</div>
+<script>
+function gsSetup(id,w,h){var c=document.getElementById(id),x=c.getContext('2d'),d=2;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.scale(d,d);return x;}
+function gsArrow(ctx,x0,y0,x1,y1,c,w,hs){hs=hs||12;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';var a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-hs*0.7*Math.cos(a),y1-hs*0.7*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-hs*Math.cos(a-0.42),y1-hs*Math.sin(a-0.42));ctx.lineTo(x1-hs*Math.cos(a+0.42),y1-hs*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+var GSF='"Noto Sans SC","Microsoft YaHei",sans-serif';
+
+(function(){var W=1640,H=480,ctx=gsSetup('tollC',W,H),sl=document.getElementById('tollS'),btn=document.getElementById('tollB');
+var TAU=Math.PI*2,cx=330,cy=215,S=1.22,ux=830,uy=205,R=118,BL='#306DAB',RD='#B54C43',GD='#A67917',PU='#704188',IN='#24212D',GR='#6C6874';
+function P(t){return [cx+S*186*Math.sin(t),cy-S*105*Math.sin(2*t)];}
+function ang(t){return Math.atan2(210*Math.cos(2*t),186*Math.cos(t));}
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
+function small(x,y,r,sg,on){if(on){ctx.fillStyle=sg>0?'rgba(48,109,171,0.10)':'rgba(181,76,67,0.10)';ctx.beginPath();ctx.arc(x,y,r+22,0,TAU);ctx.fill();}
+ctx.lineWidth=2.5;ctx.strokeStyle='#CFC8D6';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();gsArrow(ctx,x,y,x+r-8,y,GD,3,12);var c=sg>0?BL:RD;
+ctx.strokeStyle=c;ctx.lineWidth=on?8:6;ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,r,-0.75,0.75);ctx.stroke();
+var th=sg>0?-0.75:0.75,px=x+r*Math.cos(th),py=y+r*Math.sin(th),tx=sg>0?Math.sin(th):-Math.sin(th),ty=sg>0?-Math.cos(th):Math.cos(th);
+gsArrow(ctx,px-tx*4,py-ty*4,px+tx*14,py+ty*14,c,0.1,18);dot(x+r,y,on?10:7,GD);}
+function draw(T){ctx.clearRect(0,0,W,H);var i,p,a,t,lastEv=0;
+ctx.lineWidth=3;ctx.strokeStyle='#E4DEEA';ctx.beginPath();for(i=0;i<=400;i++){p=P(TAU*i/400);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();
+var N=Math.max(2,Math.round(900*T/TAU)),prev=ang(0),acc=prev,ev=[];ctx.lineWidth=4;ctx.strokeStyle=IN;ctx.beginPath();p=P(0);ctx.moveTo(p[0],p[1]);
+for(i=1;i<=N;i++){t=T*i/N;p=P(t);ctx.lineTo(p[0],p[1]);a=ang(t);var da=a-prev;if(da>Math.PI)da-=TAU;if(da<-Math.PI)da+=TAU;var pa=acc;acc+=da;prev=a;var k0=Math.floor(pa/TAU),k1=Math.floor(acc/TAU);if(k1>k0)ev.push([t,1]);else if(k1<k0)ev.push([t,-1]);}ctx.stroke();
+ev.forEach(function(e){var c=e[1]>0?BL:RD,j,q;ctx.strokeStyle=c;ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();
+for(j=0;j<=30;j++){var tt=e[0]-0.22+0.44*j/30;if(tt>T)break;q=P(tt);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();
+q=P(e[0]);gsArrow(ctx,q[0],q[1],q[0]+62,q[1],GD,3,12);dot(q[0],q[1],8,c);
+ctx.font='700 34px '+GSF;ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(e[1]>0?'+1':'−1',q[0],q[1]+(q[1]>cy?54:-26));ctx.textAlign='left';if(T-e[0]<0.35)lastEv=e[1];});
+p=P(T);a=ang(T);gsArrow(ctx,p[0],p[1],p[0]+70*Math.cos(a),p[1]-70*Math.sin(a),PU,5,16);dot(p[0],p[1],9,PU);
+ctx.lineWidth=3;ctx.strokeStyle='#CFC8D6';ctx.beginPath();ctx.arc(ux,uy,R,0,TAU);ctx.stroke();
+gsArrow(ctx,ux,uy,ux+R-8,uy,GD,3.5,13);dot(ux+R,uy,(Math.abs(Math.sin(a))<0.1&&Math.cos(a)>0)?15:10,GD);
+gsArrow(ctx,ux,uy,ux+(R-8)*Math.cos(a),uy-(R-8)*Math.sin(a),PU,4.5,15);dot(ux+R*Math.cos(a),uy-R*Math.sin(a),9,PU);
+ctx.textAlign='center';ctx.font='26px '+GSF;ctx.fillStyle=GR;ctx.fillText('沿曲线前进',cx,458);ctx.fillText('单位切向',ux,uy+R+52);
+ctx.fillStyle=IN;ctx.font='28px '+GSF;ctx.fillText('固定“向右”这个方向',1310,58);ctx.fillStyle=GR;ctx.font='24px '+GSF;ctx.fillText('金色点是“收费站”',1310,96);
+small(1180,205,78,1,lastEv>0);small(1440,205,78,-1,lastEv<0);
+ctx.textAlign='center';ctx.font='28px '+GSF;ctx.fillStyle=BL;ctx.fillText('逆时针',1180,332);ctx.fillStyle=RD;ctx.fillText('顺时针',1440,332);
+ctx.font='700 46px '+GSF;ctx.fillStyle=BL;ctx.fillText('+1',1180,392);ctx.fillStyle=RD;ctx.fillText('−1',1440,392);
+var pos=ev.filter(function(e){return e[1]>0}).length,neg=ev.length-pos,parts=[['本例：',IN,'28px'],[String(pos),BL,'700 32px'],['  −  ',IN,'28px'],[String(neg),RD,'700 32px'],['  =  '+(pos-neg),IN,'700 32px']],tw=0;
+ctx.textAlign='left';parts.forEach(function(q){ctx.font=q[2]+' '+GSF;tw+=ctx.measureText(q[0]).width;});var xx=1310-tw/2;
+parts.forEach(function(q){ctx.font=q[2]+' '+GSF;ctx.fillStyle=q[1];ctx.fillText(q[0],xx,452);xx+=ctx.measureText(q[0]).width;});}
+function cur(){return TAU*sl.value/1000;}var playing=false,last=0;
+function step(ts){if(!playing)return;if(last){var v=+sl.value+(ts-last)*0.08;if(v>=1000){v=1000;playing=false;btn.textContent='↺ 重新演示';}sl.value=v;draw(cur());}last=ts;if(playing)requestAnimationFrame(step);}
+btn.onclick=function(){if(playing){playing=false;btn.textContent='▶ 继续';return;}if(+sl.value>=1000)sl.value=0;playing=true;last=0;btn.textContent='❚❚ 暂停';requestAnimationFrame(step);};
+sl.oninput=function(){playing=false;btn.textContent='▶ 继续';draw(cur());};draw(cur());})();
+</script>
+<template data-slide-notes>
+建议用时：2分钟。时间窗口：12:00—14:00。<br>
+<br>
+选一个正则方向，计算切向映射在每个原像处的局部符号。先说明方向圆的正向与反向通过，再邀请听众一起计数。这里计数的是切线指向，不是曲线穿过平面中某条直线。<br>
+<br>
+图示说明<br>
+本图用 γ(t)=(186 sin t,105 sin 2t)，t 按增加方向前进，收费站为单位切向 (1,0)。γ′(t)=(186 cos t,210 cos 2t)，故向右切向恰出现于 t=π/4 和 t=7π/4；另两个水平切向朝左，不计入。向右处转角变化的符号等于 y″(t) 的符号：t=π/4 时为负（顺时针，−1），t=7π/4 时为正（逆时针，+1）。因此该正则8字曲线的旋转数为1−1=0。两个小圆是同一个单位切向圆的局部经过方式，均使用同一个向右收费站。<br>
+<br>
+放映提示：本页分 4 次点击逐步显示。
+</template>
+</body></html>

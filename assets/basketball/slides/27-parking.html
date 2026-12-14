@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}
+.gs-btn{height:56px;padding:0 30px;border:none;border-radius:28px;background:#704188;color:#fff;font:700 24px 'Noto Sans SC','Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap;flex:none;}
+.gs-btn:hover{filter:brightness(1.1);}
+.gs-btn.ghost{background:#fff;color:#704188;box-shadow:inset 0 0 0 2px #704188;}
+.gs-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#E4DEEA;outline:none;margin:0;}
+.gs-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#704188;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;}
+.gs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#704188;border:5px solid #fff;cursor:pointer;}
+.gs-row{display:flex;align-items:center;gap:22px;}
+.gs-lab{font-size:24px;color:#6C6874;white-space:nowrap;}
+</style>
+</head><body>
+<div class="slide-container" data-screen-label="28 27-parking" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第四部分 · 可积逼近</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">停车：把形式轨迹变成真实运动</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">28</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1734px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:120px;top:250px;width:880px;height:720px;background:#FFFFFF;border-radius:20px;z-index:1;box-shadow:0 4px 24px rgba(36,33,45,0.10);"></div>
+<div data-object="true" data-object-type="chart" style="position:absolute;left:130px;top:256px;width:860px;height:708px;z-index:10;"><canvas id="pkC"></canvas><div class="gs-row" style="height:78px;padding:0 22px;"><button class="gs-btn" id="pkB">▶ 开车</button><span class="gs-lab">间隙 / 车长</span><input class="gs-range" id="pkG" type="range" min="1.05" max="1.8" value="1.4" style="flex:1;" step="any"><span id="pkGv" style="font-size:28px;font-weight:700;color:#704188;width:76px;text-align:right;">1.40</span></div></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:262px;width:730px;font-size:34px;font-weight:700;color:#704188;line-height:1.3;text-align:left;z-index:10;"><span style="color:#A67917;margin-right:14px;">01</span>形式数据</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:324px;width:730px;font-size:30px;font-weight:400;color:#24212D;line-height:1.5;text-align:left;z-index:10;">先给出横移的目标位置，<br>再独立选择允许的速度。</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:482px;width:730px;font-size:34px;font-weight:700;color:#704188;line-height:1.3;text-align:left;z-index:10;"><span style="color:#A67917;margin-right:14px;">02</span>用细小动作实现运动</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:544px;width:730px;font-size:30px;font-weight:400;color:#24212D;line-height:1.5;text-align:left;z-index:10;">前进、后退与左右转向交替，<br>逐次累积出净横移。</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:702px;width:730px;font-size:34px;font-weight:700;color:#704188;line-height:1.3;text-align:left;z-index:10;"><span style="color:#A67917;margin-right:14px;">03</span>h 原则与可积逼近的机制</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:764px;width:730px;font-size:30px;font-weight:400;color:#24212D;line-height:1.5;text-align:left;z-index:10;">保持位置接近，调整导数，<br>把形式轨迹变成真实运动。</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1070px;top:930px;width:730px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.4;text-align:left;z-index:10;">理想无侧滑模型，允许前进、后退与有界转向。</div>
+</div>
+<script>
+function gsSetup(id,w,h){var c=document.getElementById(id),x=c.getContext('2d'),d=2;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.scale(d,d);return x;}
+function gsArrow(ctx,x0,y0,x1,y1,c,w,hs){hs=hs||12;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';var a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-hs*0.7*Math.cos(a),y1-hs*0.7*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-hs*Math.cos(a-0.42),y1-hs*Math.sin(a-0.42));ctx.lineTo(x1-hs*Math.cos(a+0.42),y1-hs*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+var GSF='"Noto Sans SC","Microsoft YaHei",sans-serif';
+
+(function(){var W=860,H=630,ctx=gsSetup('pkC',W,H),btn=document.getElementById('pkB'),sg=document.getElementById('pkG'),gv=document.getElementById('pkGv');
+var L=4.5,Wd=1.8,K=0.2,D=2.6,SEG=[[1,1],[1,-1],[-1,1],[-1,-1]],PU='#704188',IN='#24212D',GR='#6C6874',LG='#CFC8D6';
+var gap,eps,N,dcy,cyc,xmax,prog=0,run=false,last=0,dur;
+function arc(s,v,k,u){var th=s[2]+v*k*u;return [s[0]+(Math.sin(th)-Math.sin(s[2]))/k,s[1]-(Math.cos(th)-Math.cos(s[2]))/k,th];}
+var off=0,cmin=0,cmax=0;
+function ext(e){var s=[0,0,0],r={bmin:-L/2,bmax:L/2,cmin:0,cmax:0};for(var j=0;j<4;j++){for(var i=1;i<=60;i++){var q=arc(s,SEG[j][0],SEG[j][1]*K,e*i/60),h=L/2*Math.cos(q[2])+Wd/2*Math.abs(Math.sin(q[2]));
+r.bmin=Math.min(r.bmin,q[0]-h);r.bmax=Math.max(r.bmax,q[0]+h);r.cmin=Math.min(r.cmin,q[0]);r.cmax=Math.max(r.cmax,q[0]);}s=arc(s,SEG[j][0],SEG[j][1]*K,e);}r.span=r.bmax-r.bmin;return r;}
+function build(){gap=+sg.value*L;gv.textContent=(+sg.value).toFixed(2);var lo=0,hi=3;
+if(ext(hi).span>gap){for(var i=0;i<45;i++){var md=(lo+hi)/2;if(ext(md).span<=gap)lo=md;else hi=md;}hi=lo;}
+N=Math.ceil(D/(4*(1-Math.cos(K*hi))/K));eps=Math.acos(1-D*K/(4*N))/K;dcy=D/N;var e=ext(eps);off=-(e.bmin+e.bmax)/2;cmin=e.cmin+off;cmax=e.cmax+off;xmax=(cmax-cmin)/2;
+cyc=[[0,0,0]];for(var j=0;j<4;j++)cyc.push(arc(cyc[j],SEG[j][0],SEG[j][1]*K,eps));dur=3500+2600*Math.log10(N+1);prog=0;}
+function pose(f){var g=f*4*N;if(g>=4*N)return [off,D,0];var gi=Math.floor(g),c=Math.floor(gi/4),j=gi%4,b=cyc[j],q=arc([b[0],b[1]+c*dcy,b[2]],SEG[j][0],SEG[j][1]*K,(g-gi)*eps);return [q[0]+off,q[1],q[2]];}
+function car(x,y,th,fill,stroke,S,ox,oy){ctx.save();ctx.translate(ox+S*x,oy+S*y);ctx.rotate(th);ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2.5;
+ctx.beginPath();ctx.roundRect?ctx.roundRect(-S*L/2,-S*Wd/2,S*L,S*Wd,8):ctx.rect(-S*L/2,-S*Wd/2,S*L,S*Wd);ctx.fill();if(stroke)ctx.stroke();
+if(stroke){ctx.fillStyle=PU;ctx.beginPath();ctx.moveTo(S*L/2-6,0);ctx.lineTo(S*L/2-24,-12);ctx.lineTo(S*L/2-24,12);ctx.closePath();ctx.fill();}ctx.restore();}
+function draw(){ctx.clearRect(0,0,W,H);var S=44,ox=430,oy=62,half=gap/2,cur=pose(prog);
+ctx.setLineDash([16,14]);ctx.strokeStyle=LG;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(10,oy+S*D/2);ctx.lineTo(W-10,oy+S*D/2);ctx.stroke();ctx.setLineDash([]);
+var cb=oy+S*(D+Wd/2+0.45);ctx.fillStyle='#ECE8F0';ctx.fillRect(0,cb,W,22);ctx.fillStyle='#B9B2C2';ctx.fillRect(0,cb,W,4);
+car(-(half+L/2),D,0,LG,null,S,ox,oy);car(half+L/2,D,0,LG,null,S,ox,oy);
+ctx.setLineDash([6,6]);ctx.strokeStyle='#B9B2C2';ctx.lineWidth=2;ctx.strokeRect(ox-S*L/2,oy+S*(D-Wd/2),S*L,S*Wd);ctx.setLineDash([]);
+ctx.strokeStyle=GR;ctx.lineWidth=2;var yy=cb+50;ctx.beginPath();ctx.moveTo(ox-S*half,yy-10);ctx.lineTo(ox-S*half,yy+10);ctx.moveTo(ox+S*half,yy-10);ctx.lineTo(ox+S*half,yy+10);ctx.moveTo(ox-S*half,yy);ctx.lineTo(ox+S*half,yy);ctx.stroke();
+ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.textAlign='center';ctx.fillText('间隙 '+gap.toFixed(2)+' m（车长 4.5 m）· 前后空间都用上',ox,yy+34);ctx.textAlign='left';
+car(cur[0],cur[1],cur[2],'#FFFFFF',IN,S,ox,oy);
+var ix=30,iy=388,iw=490,ih=218,sy=(ih-30)/D,sx=Math.min(220/Math.max(xmax,1e-4),3000),mag=sx/sy,cx=ix+iw/2-sx*(cmin+cmax)/2;
+ctx.fillStyle='#F6F3F8';ctx.beginPath();ctx.roundRect?ctx.roundRect(ix-10,iy-10,iw+20,ih+20,14):ctx.rect(ix-10,iy-10,iw+20,ih+20);ctx.fill();
+ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.fillText('车身中心轨迹（前后方向放大 ×'+Math.round(mag)+'）',ix,iy-22);
+ctx.strokeStyle=PU;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx+sx*off,iy+15);var G=prog*4*N,gi=Math.floor(G);
+for(var g=1;g<=gi;g++){var c=Math.floor((g-1)/4),j=(g-1)%4+1,b=cyc[j];ctx.lineTo(cx+sx*(b[0]+off),iy+15+sy*(b[1]+c*dcy));}
+ctx.lineTo(cx+sx*cur[0],iy+15+sy*cur[1]);ctx.stroke();ctx.fillStyle=PU;ctx.beginPath();ctx.arc(cx+sx*cur[0],iy+15+sy*cur[1],6,0,6.2832);ctx.fill();
+var tx=560;ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.fillText('需要来回',tx,402);ctx.fillText('每次来回横移',tx,476);ctx.fillText('每段行驶',tx,550);
+ctx.font='700 34px '+GSF;ctx.fillStyle=PU;ctx.fillText(N+' 次',tx,440);ctx.fillStyle=IN;var dc=dcy*100;ctx.fillText((dc<1?dc.toFixed(2):dc.toFixed(1))+' cm',tx,514);ctx.fillText((eps*100).toFixed(1)+' cm',tx,588);
+ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.fillText('横移进度 '+Math.round(prog*100)+'%',30,30);}
+function step(ts){if(!run)return;if(last){prog=Math.min(1,prog+(ts-last)/dur);draw();if(prog>=1){run=false;btn.textContent='↺ 再开一次';return;}}last=ts;requestAnimationFrame(step);}
+btn.onclick=function(){if(run){run=false;btn.textContent='▶ 继续';return;}if(prog>=1)prog=0;run=true;last=0;btn.textContent='❚❚ 暂停';requestAnimationFrame(step);};
+sg.oninput=function(){run=false;btn.textContent='▶ 开车';build();draw();};build();draw();})();
+</script>
+<template data-slide-notes>
+建议用时：2分钟。时间窗口：48:30—50:30。<br>
+<br>
+把汽车的位置与朝向记为q=(x,y,θ)。无侧滑约束为x′sinθ−y′cosθ=0。希望保持θ=0而纯横移，目标路径q₀(s)=(0,s,0)的真实导数不满足该约束。形式解是(q₀,A)，其中A在每一点属于允许速度集合，但暂不要求A=q₀′；可以先取A=0。不能把“不满足车轮约束的速度”叫作形式解。<br>
+<br>
+图中四个合法操作取固定曲率幅值κ，每段距离ε：前进左弯、前进右弯、后退左弯、后退右弯。四段之后纵向位置与朝向精确恢复，净横移Δy=4(1−cos(κε))/κ=2κε²+O(ε⁴)。循环内纵向摆幅≤2sin(κε)/κ，朝向摆幅≤κε。因此重复足够多次能逼近纯横移，位置和朝向的误差随ε趋零。固定总横移下路程约按1/ε增长；若速度有上限，时间也增长。<br>
+<br>
+这是一条明确的“形式数据→细微振荡→可积运动”的C⁰逼近构造，属于非完整控制中的h原则式柔性现象。严格机制为Lie括号：X±=cosθ∂x+sinθ∂y±κ∂θ，两种运动的括号产生侧向方向。不要说这是把第26页定理直接代入：整个时间区间在自身中余维为零，无侧滑又是精确等式关系，普通jet的近似不能自动保持约束。这里与可积逼近共享可积化机制；真正的证明是上面的合法微运动构造。<br>
+<br>
+来源<br>
+R. M. Murray and S. S. Sastry, Nonholonomic Motion Planning: Steering Using Sinusoids, IEEE Transactions on Automatic Control 38 (1993), 700–716, Sections II–III. https://people.eecs.berkeley.edu/~sastry/pubs/Pdfs.1998&amp;Before/MurrayNonholonomic1993.pdf<br>
+参考：Y. Eliashberg and N. Mishachev, Holonomic approximation and Gromov’s h-principle (2001), Theorems 1.2.1–1.2.2. https://arxiv.org/pdf/math/0101196<br>
+<br>
+图示说明<br>
+图按无侧滑汽车模型精确积分绘出。令每段路程 ε、曲率幅值 κ，依次前进左弯、前进右弯、后退左弯、后退右弯。四段结束时方向恢复为0，纵向净位移为0，横向净位移为4(1−cos(κε))/κ。图中ε=1/2、κ=1，弯曲角度为示意而放大。<br>
+<br>
+放映提示：本页分 2 次点击逐步显示。
+</template>
+</body></html>

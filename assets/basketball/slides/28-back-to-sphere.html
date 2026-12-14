@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}</style>
+</head><body>
+<div class="slide-container" data-screen-label="29 28-back-to-sphere" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第四部分 · 可积逼近</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">回到翻球问题</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">29</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1796px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:262px;width:900px;font-size:32px;font-weight:400;color:#24212D;line-height:1.4;text-align:left;z-index:10;">先选出前文的形式通路：</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image60.png" alt="" style="position:absolute;left:120px;top:316px;width:1134px;height:82px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:440px;width:900px;font-size:32px;font-weight:400;color:#24212D;line-height:1.5;text-align:left;z-index:10;">球面余维为 1。把数据延拓到邻域，<br>稍微扰动球面后，作可积逼近：</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image62.png" alt="" style="position:absolute;left:120px;top:560px;width:607px;height:75px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:690px;width:900px;font-size:32px;font-weight:700;color:#24212D;line-height:1.4;text-align:left;z-index:10;">Iₜ 可逆，足够接近的 Dgₜ 仍可逆。</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:120px;top:770px;width:6px;height:110px;background:#704188;border-radius:3px;z-index:1;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:150px;top:768px;width:870px;font-size:34px;font-weight:700;color:#704188;line-height:1.5;text-align:left;z-index:10;">把 gₜ 限制到扰动后的球面，<br>得到没有尖点的翻转。</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image64.jpeg" alt="" style="position:absolute;left:1120px;top:421px;width:680px;height:372px;object-fit:fill;border-radius:16px;z-index:5;">
+</div>
+<template data-slide-notes>
+建议用时：3.5分钟。时间窗口：50:30—54:00。<br>
+<br>
+证明的完整要点：在球面薄邻域写q=rp。为了在两端得到真正可积的完整三维数据，取 f_t(rp)=((1−t)r−t/r)p，F_t(rp)=r^(−2t)R_{p,πt}。F_t始终可逆，F₀=Df₀；f₁(q)=−q/|q|²，并有F₁=Df₁。限制到S²时f₀(p)=p、f₁(p)=−p。先对t光滑重参数化，使数据在端点附近恒定。<br>
+<br>
+把形式数据应用参数化、相对端点的可积逼近定理，得到小微分同胚h_t及定义在h_t(S²)邻域的g_t，满足Dg_t接近F_t。可逆性是开条件，紧参数区间内可统一选择误差，使Dg_t保持可逆。于是j_t=g_t∘h_t|S²的导数是单射，因为Dh_t是同构且Dg_t可逆。相对条件给h₀=h₁=Id并固定g₀=f₀、g₁=f₁，从而得到所需正则同伦。<br>
+<br>
+请注意：如果在邻域终点直接取f₁(q)=−q，则Df₁=−Id的行列式为负，不能与Id在可逆矩阵中连通。使用−q/|q|²这个延拓正好避开这一陷阱。<br>
+<br>
+来源<br>
+参考：Y. Eliashberg and N. Mishachev, Holonomic approximation and Gromov’s h-principle (2001), Theorems 1.2.1–1.2.2. https://arxiv.org/pdf/math/0101196<br>
+图片与动画：原报告所用 Outside In 素材。The Geometry Center, University of Minnesota (1994)，展示 Thurston 的球面翻转方法。作者团队档案：https://www.cs.ubc.ca/~tmm/gc/<br>
+<br>
+放映提示：本页分 2 次点击逐步显示。<br>
+<br>
+公式源文件（LaTeX）<br>
+eq_formal_choice:  i_t(p)=(1-2t)p,\qquad I_t(p)=R_{p,\pi t}<br>
+eq_integrable_pair:  (g_t,Dg_t)\approx(i_t,I_t)
+</template>
+</body></html>

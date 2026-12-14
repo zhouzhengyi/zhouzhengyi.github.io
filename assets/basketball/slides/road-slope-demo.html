@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}
+.gs-btn{height:56px;padding:0 30px;border:none;border-radius:28px;background:#704188;color:#fff;font:700 24px 'Noto Sans SC','Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap;flex:none;}
+.gs-btn:hover{filter:brightness(1.1);}
+.gs-btn.ghost{background:#fff;color:#704188;box-shadow:inset 0 0 0 2px #704188;}
+.gs-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#E4DEEA;outline:none;margin:0;}
+.gs-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#704188;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;}
+.gs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#704188;border:5px solid #fff;cursor:pointer;}
+.gs-row{display:flex;align-items:center;gap:22px;}
+.gs-lab{font-size:24px;color:#6C6874;white-space:nowrap;}
+</style>
+</head><body>
+<div class="slide-container" data-screen-label="26 road-slope-demo" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第四部分 · 可积逼近</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">试一试：让道路摆动起来</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">26</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1610px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:256px;width:1680px;font-size:34px;font-weight:400;color:#24212D;line-height:1.4;text-align:left;z-index:10;">同样从 A 到 B，路线摆动得越多，路就越长，平均坡度就越小。</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:120px;top:330px;width:1680px;height:620px;background:#FFFFFF;border-radius:20px;z-index:1;box-shadow:0 4px 24px rgba(36,33,45,0.10);"></div>
+<div data-object="true" data-object-type="chart" style="position:absolute;left:140px;top:340px;width:1640px;height:600px;z-index:10;"><canvas id="rdC"></canvas><div class="gs-row" style="height:88px;padding:0 24px;"><button class="gs-btn" id="rdB">▶ 自动摆动</button><span class="gs-lab">摆动次数</span><input class="gs-range" id="rdS" type="range" min="0" max="24" value="0" step="1" style="flex:1;"><span id="rdN" style="font-size:30px;font-weight:700;color:#704188;width:60px;text-align:right;">0</span></div></div>
+</div>
+<script>
+function gsSetup(id,w,h){var c=document.getElementById(id),x=c.getContext('2d'),d=2;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.scale(d,d);return x;}
+function gsArrow(ctx,x0,y0,x1,y1,c,w,hs){hs=hs||12;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';var a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-hs*0.7*Math.cos(a),y1-hs*0.7*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-hs*Math.cos(a-0.42),y1-hs*Math.sin(a-0.42));ctx.lineTo(x1-hs*Math.cos(a+0.42),y1-hs*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+var GSF='"Noto Sans SC","Microsoft YaHei",sans-serif';
+
+(function(){var W=1640,H=512,ctx=gsSetup('rdC',W,H),sl=document.getElementById('rdS'),nn=document.getElementById('rdN'),bt=document.getElementById('rdB');
+var x0=90,x1=1090,cy=170,K=(x1-x0)/10,A=0.8,PU='#704188',IN='#24212D',GR='#6C6874',GD='#A67917';
+function len(n){var L=0,N=4000,k=A*Math.PI*n/10;for(var i=0;i<N;i++){var s=10*(i+0.5)/N;L+=10/N*Math.sqrt(1+Math.pow(k*Math.cos(Math.PI*n*s/10),2));}return L;}
+function draw(){var n=+sl.value;nn.textContent=n;ctx.clearRect(0,0,W,H);
+ctx.fillStyle='#F2EDF6';ctx.fillRect(x0,cy-K,x1-x0,2*K);ctx.font='24px '+GSF;ctx.fillStyle=GR;ctx.fillText('狭窄走廊（俯视）',x0,cy-K-18);
+ctx.setLineDash([8,8]);ctx.strokeStyle='#B9B2C2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();ctx.setLineDash([]);
+ctx.strokeStyle=PU;ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();for(var i=0;i<=1200;i++){var s=10*i/1200,x=x0+K*s,y=cy-K*A*Math.sin(Math.PI*n*s/10);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ctx.fillStyle=GD;ctx.beginPath();ctx.arc(x0,cy,10,0,6.2832);ctx.fill();ctx.fillStyle=PU;ctx.beginPath();ctx.arc(x1,cy,10,0,6.2832);ctx.fill();
+ctx.font='700 30px '+GSF;ctx.fillStyle=GD;ctx.fillText('A',x0-46,cy+11);ctx.fillStyle=PU;ctx.fillText('B',x1+18,cy+11);
+ctx.font='24px '+GSF;ctx.fillStyle=GR;ctx.textAlign='center';ctx.fillText('水平距离 10 km，高度差 1 km',(x0+x1)/2,cy+K+42);ctx.textAlign='left';
+var L=len(n),g=100/L,ok=g<5,px=1190;
+ctx.fillStyle='#F6F3F8';ctx.beginPath();ctx.roundRect?ctx.roundRect(px,40,400,300,18):ctx.rect(px,40,400,300);ctx.fill();
+ctx.font='26px '+GSF;ctx.fillStyle=GR;ctx.fillText('路线的水平长度',px+32,96);ctx.fillText('平均坡度 = 1 km ÷ 路线长度',px+32,208);
+ctx.font='700 56px '+GSF;ctx.fillStyle=IN;ctx.fillText(L.toFixed(1)+' km',px+32,162);ctx.fillStyle=ok?PU:IN;ctx.fillText(g.toFixed(1)+'%',px+32,276);
+if(ok){ctx.font='700 26px '+GSF;ctx.fillStyle=PU;ctx.fillText('已低于 5%',px+220,272);}
+var bx=x0,by=390,bw=1500,mx=12;ctx.fillStyle='#ECE8F0';ctx.fillRect(bx,by,bw,20);ctx.fillStyle=ok?PU:'#B9B2C2';ctx.fillRect(bx,by,bw*Math.min(g,mx)/mx,20);
+var m=bx+bw*5/mx;ctx.fillStyle=IN;ctx.fillRect(m-1.5,by-14,3,48);ctx.font='24px '+GSF;ctx.textAlign='center';ctx.fillText('目标 5%',m,by+70);ctx.fillStyle=GR;ctx.fillText('0%',bx+12,by+70);ctx.fillText('12%',bx+bw-24,by+70);ctx.fillText('平均坡度',bx+bw/2+260,by+70);ctx.textAlign='left';}
+var run=false,tm=null;function stop(){run=false;clearInterval(tm);bt.textContent='▶ 自动摆动';}
+bt.onclick=function(){if(run){stop();return;}if(+sl.value>=24)sl.value=0;run=true;bt.textContent='❚❚ 暂停';draw();tm=setInterval(function(){sl.value=+sl.value+1;draw();if(+sl.value>=24){stop();bt.textContent='↺ 重来';}},450);};
+sl.oninput=function(){stop();draw();};draw();})();
+</script>
+<template data-slide-notes>
+
+</template>
+</body></html>

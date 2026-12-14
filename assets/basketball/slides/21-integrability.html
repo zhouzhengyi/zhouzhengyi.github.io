@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:0;overflow:hidden;} .slide-container *{box-sizing:border-box;} .slide-container{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;white-space:normal;}
+.gs-btn{height:56px;padding:0 30px;border:none;border-radius:28px;background:#704188;color:#fff;font:700 24px 'Noto Sans SC','Microsoft YaHei',sans-serif;cursor:pointer;white-space:nowrap;flex:none;}
+.gs-btn:hover{filter:brightness(1.1);}
+.gs-btn.ghost{background:#fff;color:#704188;box-shadow:inset 0 0 0 2px #704188;}
+.gs-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#E4DEEA;outline:none;margin:0;}
+.gs-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#704188;border:5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;}
+.gs-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#704188;border:5px solid #fff;cursor:pointer;}
+.gs-row{display:flex;align-items:center;gap:22px;}
+.gs-lab{font-size:24px;color:#6C6874;white-space:nowrap;}
+</style>
+</head><body>
+<div class="slide-container" data-screen-label="21 21-integrability" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#FFFFFF;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:64px;width:1400px;font-size:26px;font-weight:700;color:#6C6874;line-height:1.3;text-align:left;z-index:10;letter-spacing:4px;">第三部分 · h 原则</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:106px;width:1680px;font-size:60px;font-weight:700;color:#24212D;line-height:1.2;text-align:left;z-index:10;">点点都合法，还不一定能积分</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:1560px;top:1010px;width:240px;font-size:24px;font-weight:400;color:#6C6874;line-height:1.3;text-align:right;z-index:10;"><span style="color:#24212D;font-weight:700;">21</span> / 31</div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1920px;height:6px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:0px;top:1074px;width:1301px;height:6px;background:#704188;border-radius:0px;z-index:2;"></div>
+<img data-object="true" data-object-type="image" src="../assets/img/image42.png" alt="" style="position:absolute;left:120px;top:270px;width:475px;height:88px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:390px;width:700px;font-size:32px;font-weight:400;color:#24212D;line-height:1.5;text-align:left;z-index:10;">在每一点，绕径向轴 p<br>旋转 πt。</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:540px;width:700px;font-size:34px;font-weight:700;color:#24212D;line-height:1.5;text-align:left;z-index:10;">看中间时刻，<br>沿赤道走一圈：</div>
+<img data-object="true" data-object-type="image" src="../assets/img/image44.png" alt="" style="position:absolute;left:120px;top:670px;width:614px;height:85px;object-fit:fill;border-radius:0px;z-index:5;">
+<div data-object="true" data-object-type="shape" style="position:absolute;left:860px;top:250px;width:940px;height:560px;background:#FFFFFF;border-radius:20px;z-index:1;box-shadow:0 4px 24px rgba(36,33,45,0.10);"></div>
+<div data-object="true" data-object-type="chart" style="position:absolute;left:880px;top:256px;width:900px;height:548px;z-index:10;"><canvas id="intC"></canvas><div class="gs-row" style="height:76px;padding:0 20px;"><button class="gs-btn" id="intB">▶ 沿赤道走</button><input class="gs-range" id="intS" type="range" min="0" max="1000" value="1000" style="flex:1;" step="any"></div></div>
+<div data-object="true" data-object-type="shape" style="position:absolute;left:120px;top:840px;width:1680px;height:2px;background:#ECE8F0;border-radius:0px;z-index:1;"></div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:862px;width:1680px;font-size:42px;font-weight:700;color:#704188;line-height:1.3;text-align:left;z-index:10;">每一步都要求向上，却又必须回到起点。</div>
+<div data-object="true" data-object-type="textbox" style="position:absolute;left:120px;top:930px;width:1680px;font-size:30px;font-weight:400;color:#6C6874;line-height:1.4;text-align:left;z-index:10;">所以，这一族矩阵通常不是某个映射的真正导数。</div>
+</div>
+<script>
+function gsSetup(id,w,h){var c=document.getElementById(id),x=c.getContext('2d'),d=2;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.scale(d,d);return x;}
+function gsArrow(ctx,x0,y0,x1,y1,c,w,hs){hs=hs||12;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap='round';var a=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-hs*0.7*Math.cos(a),y1-hs*0.7*Math.sin(a));ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-hs*Math.cos(a-0.42),y1-hs*Math.sin(a-0.42));ctx.lineTo(x1-hs*Math.cos(a+0.42),y1-hs*Math.sin(a+0.42));ctx.closePath();ctx.fill();}
+var GSF='"Noto Sans SC","Microsoft YaHei",sans-serif';
+
+(function(){var W=900,H=470,ctx=gsSetup('intC',W,H),sl=document.getElementById('intS'),btn=document.getElementById('intB');
+var TAU=Math.PI*2,ex=210,ey=225,rx=160,ry=70,gx=730,gy0=400,gy1=112,PU='#704188',IN='#24212D',GR='#6C6874',LG='#CFC8D6';
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
+function E(s){return [ex+rx*Math.cos(s),ey+ry*Math.sin(s)];}
+function draw(){var s=TAU*sl.value/1000,done=sl.value>=999.5,i,p,q,tx,ty,L;ctx.clearRect(0,0,W,H);
+ctx.textAlign='center';ctx.font='700 26px '+GSF;ctx.fillStyle=IN;ctx.fillText('沿赤道走一圈',ex,40);ctx.fillText('若这些切向可以积分',gx,40);
+ctx.strokeStyle=LG;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(ex,ey,rx,ry,0,0,TAU);ctx.stroke();
+ctx.strokeStyle=IN;ctx.lineWidth=4;ctx.beginPath();for(i=0;i<=200;i++){p=E(s*i/200);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();
+for(i=0;i<4;i++){q=i*TAU/4;if(q>s+1e-6)continue;p=E(q);tx=-rx*Math.sin(q);ty=ry*Math.cos(q);L=Math.hypot(tx,ty);gsArrow(ctx,p[0],p[1],p[0]+36*tx/L,p[1]+36*ty/L,'rgba(112,65,136,0.45)',3,11);}
+p=E(s);tx=-rx*Math.sin(s);ty=ry*Math.cos(s);L=Math.hypot(tx,ty);gsArrow(ctx,p[0],p[1],p[0]+52*tx/L,p[1]+52*ty/L,PU,4.5,15);
+q=E(0);dot(q[0],q[1],8,IN);dot(p[0],p[1],9,PU);
+ctx.font='26px '+GSF;ctx.fillStyle=IN;ctx.fillText('p(0) = p(2π)',ex,ey+ry+66);ctx.fillStyle=GR;ctx.font='24px '+GSF;ctx.fillText('回到同一个参数点',ex,ey+ry+102);
+gsArrow(ctx,430,ey,540,ey,IN,3,13);ctx.font='italic 28px "Times New Roman",serif';ctx.fillStyle=IN;ctx.fillText('I₁/₂',485,ey-18);
+ctx.font='22px '+GSF;ctx.fillStyle=GR;ctx.fillText('每个切向都变成 e₃',485,ey+40);
+var h=gy0-(gy0-gy1)*s/TAU;
+ctx.setLineDash([6,8]);ctx.strokeStyle=LG;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,gy0);ctx.lineTo(gx,gy1);ctx.stroke();ctx.setLineDash([]);
+ctx.strokeStyle=PU;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(gx,gy0);ctx.lineTo(gx,h);ctx.stroke();
+for(i=1;i<6;i++){var yy=gy0-(gy0-gy1)*i/6;if(yy<h+12)continue;gsArrow(ctx,gx,yy+6,gx,yy-6,PU,0.1,14);}
+gsArrow(ctx,gx,h,gx,h-42,PU,4.5,15);ctx.font='italic 28px "Times New Roman",serif';ctx.fillStyle=IN;ctx.textAlign='right';ctx.fillText('e₃',gx-18,h-12);
+ctx.textAlign='left';dot(gx,gy0,8,IN);ctx.font='24px '+GSF;ctx.fillStyle=IN;ctx.fillText('g(0)',gx+20,gy0+8);dot(gx,h,8,PU);
+if(done){ctx.fillText('g(2π)',gx+20,gy1+8);ctx.strokeStyle=PU;ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(gx+112,gy0);ctx.lineTo(gx+112,gy1);ctx.stroke();ctx.setLineDash([]);
+ctx.textAlign='center';ctx.font='700 26px '+GSF;ctx.fillStyle=PU;ctx.fillText('上升了 2π，无法闭合',gx,gy0+52);}
+else{ctx.textAlign='center';ctx.font='24px '+GSF;ctx.fillStyle=GR;ctx.fillText('g(s) − g(0) = '+s.toFixed(2)+' e₃',gx,gy0+52);}
+ctx.textAlign='left';}
+var run=false,last=0;function step(ts){if(!run)return;if(last){var v=+sl.value+(ts-last)*0.1;if(v>=1000){v=1000;run=false;btn.textContent='↺ 再走一圈';}sl.value=v;draw();}last=ts;if(run)requestAnimationFrame(step);}
+btn.onclick=function(){if(run){run=false;btn.textContent='▶ 继续';return;}if(+sl.value>=1000)sl.value=0;run=true;last=0;btn.textContent='❚❚ 暂停';requestAnimationFrame(step);};
+sl.oninput=function(){run=false;btn.textContent='▶ 继续';draw();};draw();})();
+</script>
+<template data-slide-notes>
+建议用时：3分钟。时间窗口：36:00—39:00。<br>
+<br>
+给出一个本科生可直接验证的不相容性。取赤道 p(s)=(cos s,sin s,0)，则 p×p′=e₃。Rodrigues公式给 I_t(p(s))p′(s)=cos(πt)p′(s)+sin(πt)e₃，积分为2πsin(πt)e₃。对0&lt;t&lt;1它不为零，而真正导数沿闭路的积分必须为零。因此这个指定的形式导数不能直接积分。h 原则允许修改形式数据，而不是声称任意指定导数都能精确积分。<br>
+<br>
+图示说明<br>
+左图是赤道参数 p(s)=(cos s,sin s,0)，四支紫箭头表示相应切向 p′(s)，并按与椭圆一致的投影绘制。在中间时刻 I₁/₂(p(s))p′(s)=e₃。右图先显示所有导数值都向上；若它们真是 g(s)=i₁/₂(p(s)) 的导数，则 g(2π)−g(0)=∫₀²πe₃ds=2πe₃。参数两端是球面上的同一点，真正映射的像必须相同，故矛盾。右侧开路径只是把指定导数在区间上积分后的结果，不声称它已经定义成闭曲线。<br>
+<br>
+放映提示：本页分 2 次点击逐步显示。<br>
+<br>
+公式源文件（LaTeX）<br>
+eq_rotation_family:  I_t(p)=R_{p,\pi t}<br>
+eq_equator:  I_{1/2}(p(s))p^{\prime}(s)=e_3
+</template>
+</body></html>
