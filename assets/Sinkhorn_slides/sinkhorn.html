@@ -462,13 +462,13 @@
       <svg id="sph" style="width:540px;height:540px"></svg>
     </div>
     <div>
-      <p class="small">$n=2$ 时 Clifford 环面就是 Bloch 球的<span class="teal"><b>赤道</b></span>，酉作用是<b>旋转</b>。拖动滑块转动<span class="rust"><b>另一条曲线</b></span>：</p>
+      <p class="small">$n=2$ 时 Clifford 环面就是 Bloch 球的<span class="teal"><b>赤道</b></span>，酉作用是<b>旋转</b>。拖动滑块，把它转到<span class="rust"><b>新位置</b></span>，看它和原来的自己有几个交点：</p>
       <div class="small" style="display:grid;grid-template-columns:110px 1fr;gap:10px 20px;align-items:center;margin:24px 0">
-        <span>倾角</span><input type="range" class="sl" id="sph-a" min="0" max="90" value="38">
+        <span>倾角</span><input type="range" class="sl" id="sph-a" min="0" max="180" value="38">
         <span>方位</span><input type="range" class="sl" id="sph-b" min="0" max="180" value="30">
       </div>
       <div class="btns" style="margin-bottom:20px"><button class="btn alt" id="sph-small">换成小圆</button></div>
-      <p style="font-size:40px;font-weight:700;margin:10px 0">交点数：<span id="sph-n" class="teal" style="font-family:var(--mono)"></span></p>
+      <p style="font-size:40px;font-weight:700;margin:10px 0">与自身的交点数：<span id="sph-n" class="teal" style="font-family:var(--mono)"></span></p>
       <p class="small muted" id="sph-cap"></p>
       <div class="card pale" style="margin-top:16px"><p class="small" style="margin:0">更强的事实：任何<b>平分球面面积</b>的简单闭曲线都与赤道相交。迫使相交的是<b>面积</b>——二维的辛形式。</p></div>
     </div>
@@ -636,7 +636,7 @@
 
 </deck-stage>
 <script src="deck_stage.js"></script>
-<script src="deck2.js?v=5"></script>
+<script src="deck2.js?v=6"></script>
 <script>
 window.fitSlides=function(){
   const MAXZ=1.22, BOTTOM=950, RIGHT=1792;

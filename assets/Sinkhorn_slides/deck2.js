@@ -115,12 +115,15 @@ function setupSphere(){
     const al=+$('sph-a').value*Math.PI/180,be=+$('sph-b').value*Math.PI/180,small=$('sph-small').classList.contains('on');
     svg.innerHTML='';svg.setAttribute('viewBox','0 0 520 520');
     el('circle',{cx,cy,r:R,fill:'#E4EFE8',stroke:'#CCDAD4','stroke-width':2},svg);
-    const N=360,L=[],M=[];const z0=small?0.55:0,r0=Math.sqrt(1-z0*z0);
-    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N;L.push([Math.cos(t),Math.sin(t),0]);M.push(rot([r0*Math.cos(t),r0*Math.sin(t),z0],al,be));}
-    curve(L,'#006E64',6);curve(M,small?'#7E929B':'#9C4729',6);
-    let cnt=0;for(let i=0;i<N;i++){const a=M[i][2],b=M[i+1][2];if((a<=0&&b>0)||(a>0&&b<=0)){cnt++;const s=a/(a-b);const p=[M[i][0]+(M[i+1][0]-M[i][0])*s,M[i][1]+(M[i+1][1]-M[i][1])*s,0];const q=proj(p);el('circle',{cx:q[0],cy:q[1],r:11,fill:'#F2AB80',stroke:'#142C42','stroke-width':2,opacity:dot(p,view)>=0?1:.55},svg);}}
-    $('sph-n').textContent=cnt;
-    $('sph-cap').textContent=small?'小圆不平分面积：倾角小时可以完全避开赤道':'大圆平分面积：无论怎么转，总有 2 个交点';
+    const N=360,L=[],M=[];const z0=small?0.6:0,r0=Math.sqrt(1-z0*z0);
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N;const c=[r0*Math.cos(t),r0*Math.sin(t),z0];L.push(c);M.push(rot(c,al,be));}
+    curve(L,'#006E64',6);curve(M,'#9C4729',6);
+    const f=p=>p[2]-z0;
+    const same=Math.max(...M.map(p=>Math.abs(f(p))))<1e-6;
+    let cnt=0;
+    if(!same){for(let i=0;i<N;i++){const a=f(M[i]),b=f(M[i+1]);if((a<=0&&b>0)||(a>0&&b<=0)){cnt++;const s=a/(a-b);const p=[M[i][0]+(M[i+1][0]-M[i][0])*s,M[i][1]+(M[i+1][1]-M[i][1])*s,z0];const q=proj(p);el('circle',{cx:q[0],cy:q[1],r:11,fill:'#F2AB80',stroke:'#142C42','stroke-width':2,opacity:dot(p,view)>=0?1:.55},svg);}}}
+    $('sph-n').textContent=same?'重合':cnt;
+    $('sph-cap').textContent=small?'小圆不平分面积：转得足够远，就能和原来的自己完全分开':'赤道平分面积：无论怎么转，都和原来的自己交于 2 点';
   }
   ['sph-a','sph-b'].forEach(id=>$(id).oninput=render);
   $('sph-small').onclick=e=>{e.currentTarget.classList.toggle('on');render();};
